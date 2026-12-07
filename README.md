@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RBMusic (`deworld-rbmusic`)
 
-## Getting Started
+Каталог музыки для Roblox: поиск по жанрам, прослушивание превью, копирование Roblox ID, аккаунты, лайки и избранное.
 
-First, run the development server:
+## Стек
+
+- Next.js 14 (App Router) + TypeScript
+- Postgres / Neon (`pg`, параметризованные SQL-запросы)
+- Деплой: Vercel
+- Сессии: собственная cookie-сессия в БД (HttpOnly + SameSite=Lax + Secure в production)
+- Хэширование паролей: `bcryptjs`
+
+## Быстрый старт
+
+1. Установите зависимости:
+
+```bash
+npm install
+```
+
+2. Создайте `.env.local` на основе `.env.example` и заполните значения.
+
+3. Примените схему и seed:
+
+```bash
+npm run db:migrate
+```
+
+4. Запустите dev-сервер:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Переменные окружения
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+См. `.env.example`.
 
-## Learn More
+Обязательные:
 
-To learn more about Next.js, take a look at the following resources:
+- `DATABASE_URL` — pooled-строка Neon/Postgres для приложения.
+- `SESSION_SECRET` — длинный случайный секрет (минимум 32 символа).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Рекомендуемые:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `DATABASE_URL_UNPOOLED` — direct-строка для миграций.
+- `NEXT_PUBLIC_SITE_URL` — публичный URL (например `https://rbmusic.de-world.net`).
+- `ADMIN_EMAIL` / `ADMIN_PASSWORD` — bootstrap первого админа при `npm run db:migrate` (если пользователя ещё нет).
 
-## Deploy on Vercel
+## Neon / Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Создайте проект Neon и возьмите connection strings (pooled/direct).
+2. В Vercel задайте env-переменные (`DATABASE_URL`, `SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL` и т.д.).
+3. Выполните миграцию один раз из безопасного окружения с доступом к `DATABASE_URL_UNPOOLED`:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run db:migrate
+```
+
+4. Задеплойте на Vercel. Домен: `rbmusic.de-world.net`.
+
+> Не коммитьте `.env*` и секреты. В репозитории хранится только `.env.example`.
+
+## Что реализовано
+
+- Каталог треков: поиск, жанры, сортировка, пагинация.
+- Прослушивание превью (если у трека есть `preview_url`).
+- Копирование Roblox ID в 1 клик.
+- Аккаунты: регистрация/вход/выход, хэш паролей, сессии в БД.
+- Лайки и избранное (только для авторизованных).
+- Закрытая админка `/admin` (роль `admin`) для добавления/обновления треков.
+- Юридические страницы: privacy/terms/cookies/consent/refund/data-request.
+- Cookie-баннер (необходимые cookie + выбор аналитики).
+- SEO: metadata, canonical, robots, sitemap, Open Graph.
+- Security headers, CSRF-защита форм, rate limit на вход, параметризованные SQL.
+
+## Команды
+
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+npm run typecheck
+npm run db:migrate
+```
+
+## Важно перед публичным запуском
+
+- Заполнить реальные реквизиты оператора в legal-страницах и футере.
+- Проверить тексты legal с юристом под ваш кейс (152-ФЗ, РКН, возрастные ограничения при необходимости).
+- Установить сильный `SESSION_SECRET` и admin-пароль.
+- Включить HTTPS на домене (Vercel).
+- Подключить мониторинг/логи и резервное копирование БД.
+- Проверить актуальность зависимостей (`npm audit`, обновления).
