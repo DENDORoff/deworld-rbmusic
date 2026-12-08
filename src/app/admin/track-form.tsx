@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { createTrackAction, type AdminTrackState } from "@/app/actions/tracks";
 import { GENRES } from "@/lib/track-shared";
@@ -22,14 +22,10 @@ const genreOptions = GENRES.filter((g) => g !== "all");
 
 export function AdminTrackForm({ csrfToken }: { csrfToken: string }) {
   const [state, action] = useFormState(createTrackAction, initial);
-  const [csrf, setCsrf] = useState(csrfToken);
-  useEffect(() => {
-    const v = readCookie("rbm_csrf");
-    if (v) setCsrf(v);
-  }, []);
+  const [csrf] = useState(() => csrfToken || readCookie("rbm_csrf"));
   return (
     <form action={action} style={{ display: "grid", gap: 20, maxWidth: 760 }}>
-      <input type="hidden" name="csrf" value={csrf} />
+      <input type="hidden" name="csrf" value={csrf} suppressHydrationWarning />
       {state.message ? (
         <div className={`status-note ${state.ok ? "status-success" : "status-error"}`} role="status">
           {state.message}
@@ -83,4 +79,5 @@ export function AdminTrackForm({ csrfToken }: { csrfToken: string }) {
     </form>
   );
 }
+
 

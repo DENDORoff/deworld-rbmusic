@@ -1,7 +1,7 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const KEY = "rbm_cookie_consent";
 
@@ -24,24 +24,28 @@ function writeConsent(value: ConsentValue) {
   } catch {
     // ignore
   }
-  // Also set a simple cookie for server awareness (non-sensitive)
   const maxAge = 60 * 60 * 24 * 180;
   document.cookie = `${KEY}=${value}; path=/; max-age=${maxAge}; samesite=lax`;
+  window.dispatchEvent(new Event("rbm-consent-change"));
+}
+
+function subscribe(cb: () => void) {
+  window.addEventListener("storage", cb);
+  window.addEventListener("rbm-consent-change", cb);
+  return () => {
+    window.removeEventListener("storage", cb);
+    window.removeEventListener("rbm-consent-change", cb);
+  };
 }
 
 export function CookieBanner() {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const existing = readConsent();
-    setVisible(existing === null);
-  }, []);
+  const consent = useSyncExternalStore(subscribe, readConsent, () => "accepted" as ConsentValue | null);
+  const visible = consent === null;
 
   if (!visible) return null;
 
   const decide = (value: ConsentValue) => {
     writeConsent(value);
-    setVisible(false);
   };
 
   return (

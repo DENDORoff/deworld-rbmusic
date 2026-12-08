@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import Link from "next/link";
 import { registerAction, type ActionState } from "@/app/actions/auth";
@@ -24,16 +24,11 @@ function SubmitButton() {
 
 export function RegisterForm({ csrfToken }: { csrfToken: string }) {
   const [state, formAction] = useFormState(registerAction, initialState);
-  const [csrf, setCsrf] = useState(csrfToken);
-
-  useEffect(() => {
-    const v = readCookie("rbm_csrf");
-    if (v) setCsrf(v);
-  }, []);
+  const [csrf] = useState(() => csrfToken || readCookie("rbm_csrf"));
 
   return (
     <form action={formAction} style={{ display: "grid", gap: 20 }} noValidate>
-      <input type="hidden" name="csrf" value={csrf} />
+      <input type="hidden" name="csrf" value={csrf} suppressHydrationWarning />
       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />

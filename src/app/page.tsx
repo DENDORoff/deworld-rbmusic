@@ -1,4 +1,5 @@
 import { CatalogView } from "@/components/catalog-view";
+import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -8,8 +9,16 @@ export default async function HomePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
+  const settings = await getSiteSettings().catch(() => ({ announcement: "", supportEmail: "", legalEmail: "" }));
   return (
     <>
+      {settings.announcement ? (
+        <div className="container-shell" style={{ paddingTop: 24 }}>
+          <div className="status-note" style={{ borderColor: "#d7e5dd", background: "#f3f8f5" }}>
+            <strong style={{ color: "var(--ink)" }}>Обновление:</strong> <span style={{ color: "var(--muted)" }}>{settings.announcement}</span>
+          </div>
+        </div>
+      ) : null}
       <CatalogView
         searchParams={sp}
         basePath="/"

@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 
 export default function ErrorPage({
   error,
@@ -25,7 +26,7 @@ export default function ErrorPage({
           <button type="button" className="btn btn-primary" onClick={() => reset()}>
             Попробовать снова
           </button>
-          <a href="/" className="btn btn-secondary">На главную</a>
+          <Link href="/" className="btn btn-secondary">На главную</Link>
         </div>
       </div>
     </div>

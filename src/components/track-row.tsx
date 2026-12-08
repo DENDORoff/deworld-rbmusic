@@ -25,12 +25,7 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
   const [playError, setPlayError] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [pending, startTransition] = useTransition();
-  const [csrf, setCsrf] = useState(csrfToken ?? "");
-
-  useEffect(() => {
-    const v = readCookie("rbm_csrf");
-    if (v) setCsrf(v);
-  }, []);
+  const [csrf] = useState(() => (csrfToken ?? "") || readCookie("rbm_csrf"));
 
   useEffect(() => {
     return () => {
@@ -151,7 +146,7 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
         {isLoggedIn ? (
           <form action={likeAction}>
             <input type="hidden" name="trackId" value={track.id} />
-            <input type="hidden" name="csrf" value={csrf} />
+            <input type="hidden" name="csrf" value={csrf} suppressHydrationWarning />
             <input type="hidden" name="back" value={backPath} />
             <button
               type="submit"
@@ -175,7 +170,7 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
         {isLoggedIn ? (
           <form action={favAction}>
             <input type="hidden" name="trackId" value={track.id} />
-            <input type="hidden" name="csrf" value={csrf} />
+            <input type="hidden" name="csrf" value={csrf} suppressHydrationWarning />
             <input type="hidden" name="back" value={backPath} />
             <button
               type="submit"
@@ -208,4 +203,5 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
     </article>
   );
 }
+
 

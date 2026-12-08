@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import Link from "next/link";
 import { loginAction, type ActionState } from "@/app/actions/auth";
@@ -24,16 +24,11 @@ function SubmitButton() {
 
 export function LoginForm({ csrfToken, nextPath }: { csrfToken: string; nextPath: string }) {
   const [state, formAction] = useFormState(loginAction, initialState);
-  const [csrf, setCsrf] = useState(csrfToken);
-
-  useEffect(() => {
-    const v = readCookie("rbm_csrf");
-    if (v) setCsrf(v);
-  }, []);
+  const [csrf] = useState(() => csrfToken || readCookie("rbm_csrf"));
 
   return (
     <form action={formAction} style={{ display: "grid", gap: 20 }} noValidate>
-      <input type="hidden" name="csrf" value={csrf} />
+      <input type="hidden" name="csrf" value={csrf} suppressHydrationWarning />
       <input type="hidden" name="next" value={nextPath} />
       {/* Honeypot */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>

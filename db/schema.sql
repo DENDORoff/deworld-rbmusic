@@ -96,3 +96,15 @@ FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 DROP TRIGGER IF EXISTS tracks_set_updated_at ON tracks;
 CREATE TRIGGER tracks_set_updated_at BEFORE UPDATE ON tracks
 FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
+CREATE TABLE IF NOT EXISTS site_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL DEFAULT '',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+INSERT INTO site_settings (key, value) VALUES
+  ('announcement', ''),
+  ('support_email', 'support@de-world.net'),
+  ('legal_email', 'privacy@de-world.net')
+ON CONFLICT (key) DO NOTHING;

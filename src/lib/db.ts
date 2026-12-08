@@ -1,8 +1,7 @@
-import "server-only";
+﻿import "server-only";
 import { Pool, type QueryResultRow } from "pg";
 
 declare global {
-  // eslint-disable-next-line no-var
   var __rbmusicPool: Pool | undefined;
 }
 
@@ -36,3 +35,4 @@ export async function dbOne<T extends QueryResultRow = QueryResultRow>(
   const result = await dbQuery<T>(text, params);
   return result.rows[0] ?? null;
 }
+
