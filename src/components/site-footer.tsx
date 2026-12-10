@@ -67,7 +67,7 @@ export function SiteFooter() {
                 <span style={{ color: "var(--ink)" }}>Правообладателям:</span>{" "}
                 <a href="mailto:legal@de-world.net" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>legal@de-world.net</a>
               </div>
-              <div style={{ fontSize: 13, color: "#6a736d" }}>
+              <div style={{ fontSize: 13, color: "var(--muted)" }}>
                 Полные реквизиты оператора персональных данных указываются владельцем проекта перед публичным запуском.
               </div>
             </div>

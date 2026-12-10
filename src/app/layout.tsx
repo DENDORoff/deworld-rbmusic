@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   other: {
-    "theme-color": "#f7f7f4",
+    "theme-color": "#121614",
   },
 };
 
@@ -61,7 +61,7 @@ export default async function RootLayout({
   return (
     <html lang="ru">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <a className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:rounded" href="#main">
+        <a className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-[#1f2523] focus:text-[#eceeea] focus:px-4 focus:py-2 focus:rounded" href="#main">
           Перейти к содержимому
         </a>
         <SiteHeader user={user} csrfToken={csrfToken} />

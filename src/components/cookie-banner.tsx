@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
@@ -68,7 +68,7 @@ export function CookieBanner() {
         style={{
           width: "min(920px, 100%)",
           padding: 20,
-          boxShadow: "0 8px 28px rgba(28,32,29,0.08)",
+          boxShadow: "0 8px 28px rgba(0,0,0,0.35)",
           display: "flex",
           gap: 16,
           alignItems: "flex-start",

@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { TrackRow } from "./track-row";
 import { listTracks } from "@/lib/tracks";
 import { GENRES, type TrackSort } from "@/lib/track-shared";

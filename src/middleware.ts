@@ -1,4 +1,4 @@
-﻿import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 const ANON_COOKIE = "rbm_anon";
 const CSRF_COOKIE = "rbm_csrf";

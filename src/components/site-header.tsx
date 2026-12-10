@@ -10,7 +10,7 @@ export function SiteHeader({
   csrfToken: string | null;
 }) {
   return (
-    <header style={{ borderBottom: "1px solid var(--line)", background: "rgba(247,247,244,0.92)", backdropFilter: "blur(8px)", position: "sticky", top: 0, zIndex: 40 }}>
+    <header style={{ borderBottom: "1px solid var(--line)", background: "rgba(18,22,20,0.92)", backdropFilter: "blur(8px)", position: "sticky", top: 0, zIndex: 40 }}>
       <div className="container-shell" style={{ minHeight: 72, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, paddingTop: 12, paddingBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
           <Link href="/" className="link-focus" aria-label="RBMusic — на главную" style={{ display: "inline-flex", alignItems: "baseline", gap: 10 }}>

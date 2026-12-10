@@ -14,7 +14,7 @@ export default async function HomePage({
     <>
       {settings.announcement ? (
         <div className="container-shell" style={{ paddingTop: 24 }}>
-          <div className="status-note" style={{ borderColor: "#d7e5dd", background: "#f3f8f5" }}>
+          <div className="status-note" style={{ borderColor: "#2f4a3d", background: "#18231e" }}>
             <strong style={{ color: "var(--ink)" }}>Обновление:</strong> <span style={{ color: "var(--muted)" }}>{settings.announcement}</span>
           </div>
         </div>
