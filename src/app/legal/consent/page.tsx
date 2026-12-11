@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Согласие на обработку персональных данных",
-  description: "Текст согласия на обработку персональных данных для пользователей RBMusic.",
+  description: "Текст согласия на обработку персональных данных для пользователей DEWORLD ROBLOX MUSIC.",
   alternates: { canonical: "/legal/consent" },
 };
 
@@ -12,10 +12,10 @@ export default function ConsentPage() {
       <div style={{ maxWidth: 820 }}>
         <span className="eyebrow">Документ</span>
         <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Согласие на обработку персональных данных</h1>
-        <p className="lead">Текст согласия, которое пользователь принимает при регистрации в RBMusic.</p>
+        <p className="lead">Текст согласия, которое пользователь принимает при регистрации в DEWORLD ROBLOX MUSIC.</p>
         <div style={{ marginTop: 40, display: "grid", gap: 24, fontSize: 15, lineHeight: 1.85, color: "var(--muted)" }}>
           <p style={{ margin: 0 }}>
-            Регистрируясь в сервисе RBMusic (rbmusic.de-world.net), я свободно, своей волей и в своём интересе даю согласие оператору сервиса DEworld (реквизиты публикуются владельцем проекта перед публичным запуском) на обработку моих персональных данных:
+            Регистрируясь в сервисе DEWORLD ROBLOX MUSIC (rbmusic.de-world.net), я свободно, своей волей и в своём интересе даю согласие оператору сервиса DEWORLD (реквизиты публикуются владельцем проекта перед публичным запуском) на обработку моих персональных данных:
           </p>
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             <li>email;</li>

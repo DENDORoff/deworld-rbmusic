@@ -22,9 +22,9 @@ export function SiteFooter() {
       <div className="container-shell" style={{ paddingTop: 40, paddingBottom: 32 }}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 32 }}>
           <div>
-            <div style={{ fontSize: 18, fontWeight: 650, letterSpacing: "-0.02em" }}>RBMusic</div>
+            <div style={{ fontSize: 18, fontWeight: 650, letterSpacing: "-0.02em" }}>DEWORLD ROBLOX MUSIC</div>
             <p style={{ marginTop: 12, marginBottom: 0, color: "var(--muted)", lineHeight: 1.75, maxWidth: 320, fontSize: 14 }}>
-              Каталог музыки для Roblox: слушайте превью, копируйте ID и собирайте подборки по жанрам.
+              Каталог музыки для Roblox от DEWORLD: слушайте превью, копируйте ID и собирайте подборки по жанрам.
             </p>
           </div>
 
@@ -54,7 +54,7 @@ export function SiteFooter() {
             <div style={{ fontSize: 13, fontWeight: 600, color: "var(--ink)", marginBottom: 12 }}>Контакты и реквизиты</div>
             <div style={{ display: "grid", gap: 10, fontSize: 14, color: "var(--muted)", lineHeight: 1.7 }}>
               <div>
-                <span style={{ color: "var(--ink)" }}>Сервис:</span> RBMusic (проект DEworld)
+                <span style={{ color: "var(--ink)" }}>Сервис:</span> DEWORLD ROBLOX MUSIC (проект DEWORLD)
               </div>
               <div>
                 <span style={{ color: "var(--ink)" }}>Домен:</span> rbmusic.de-world.net
@@ -76,7 +76,7 @@ export function SiteFooter() {
 
         <div className="divider" style={{ marginTop: 32, marginBottom: 16 }} />
         <div style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap", fontSize: 13, color: "var(--muted)" }}>
-          <span>© {new Date().getFullYear()} RBMusic / DEworld. Не аффилирован с Roblox Corporation.</span>
+          <span>© {new Date().getFullYear()} DEWORLD ROBLOX MUSIC. Не аффилирован с Roblox Corporation.</span>
           <span>Музыкальные ID принадлежат их правообладателям.</span>
         </div>
       </div>

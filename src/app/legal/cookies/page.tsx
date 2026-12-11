@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Политика cookie",
-  description: "Как RBMusic использует cookie.",
+  description: "Как DEWORLD ROBLOX MUSIC использует cookie.",
   alternates: { canonical: "/legal/cookies" },
 };
 
@@ -12,7 +12,7 @@ export default function CookiesPage() {
       <div style={{ maxWidth: 820 }}>
         <span className="eyebrow">Документ</span>
         <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Политика использования cookie</h1>
-        <p className="lead">Какие cookie использует RBMusic и зачем.</p>
+        <p className="lead">Какие cookie использует DEWORLD ROBLOX MUSIC и зачем.</p>
         <div style={{ marginTop: 40, display: "grid", gap: 32, fontSize: 15, lineHeight: 1.85, color: "var(--muted)" }}>
           <section>
             <h2 style={{ fontSize: 20, color: "var(--ink)", margin: "0 0 12px" }}>Необходимые cookie</h2>

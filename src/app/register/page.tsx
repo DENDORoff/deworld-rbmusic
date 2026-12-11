@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Регистрация",
-  description: "Создайте аккаунт RBMusic, чтобы сохранять избранные треки и лайки.",
+  description: "Создайте аккаунт DEWORLD ROBLOX MUSIC, чтобы сохранять избранные треки и лайки.",
   alternates: { canonical: "/register" },
   robots: { index: false, follow: true },
 };
@@ -21,7 +21,7 @@ export default async function RegisterPage() {
     <div className="container-shell section-space">
       <div style={{ maxWidth: 520 }}>
         <span className="eyebrow">Аккаунт</span>
-        <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Создать аккаунт RBMusic</h1>
+        <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Создать аккаунт DEWORLD ROBLOX MUSIC</h1>
         <p className="lead" style={{ marginBottom: 32 }}>
           Аккаунт нужен, чтобы лайкать треки и сохранять избранное. Бесплатно.
         </p>

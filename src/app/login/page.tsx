@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Вход",
-  description: "Вход в аккаунт RBMusic для сохранения избранного и лайков.",
+  description: "Вход в аккаунт DEWORLD ROBLOX MUSIC для сохранения избранного и лайков.",
   alternates: { canonical: "/login" },
   robots: { index: false, follow: true },
 };
@@ -27,7 +27,7 @@ export default async function LoginPage({
     <div className="container-shell section-space">
       <div style={{ maxWidth: 520 }}>
         <span className="eyebrow">Аккаунт</span>
-        <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Вход в RBMusic</h1>
+        <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Вход в DEWORLD ROBLOX MUSIC</h1>
         <p className="lead" style={{ marginBottom: 32 }}>
           Войдите, чтобы сохранять треки в избранное и собирать свои подборки.
         </p>

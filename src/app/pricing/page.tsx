@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Тарифы",
-  description: "Тарифы RBMusic: базовый доступ к каталогу бесплатный. Планы с расширенными функциями будут объявлены заранее.",
+  description: "Тарифы DEWORLD ROBLOX MUSIC: базовый доступ к каталогу бесплатный. Планы с расширенными функциями будут объявлены заранее.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -14,7 +14,7 @@ export default function PricingPage() {
         <span className="eyebrow">Тарифы</span>
         <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Понятные условия без скрытых платежей</h1>
         <p className="lead">
-          Сейчас каталог RBMusic доступен бесплатно: поиск, прослушивание превью, копирование ID и базовый аккаунт с избранным.
+          Сейчас каталог DEWORLD ROBLOX MUSIC доступен бесплатно: поиск, прослушивание превью, копирование ID и базовый аккаунт с избранным.
         </p>
       </div>
 

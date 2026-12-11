@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Условия использования",
-  description: "Условия использования сервиса RBMusic.",
+  description: "Условия использования сервиса DEWORLD ROBLOX MUSIC.",
   alternates: { canonical: "/legal/terms" },
 };
 
@@ -13,11 +13,11 @@ export default function TermsPage() {
       <div style={{ maxWidth: 820 }}>
         <span className="eyebrow">Документ</span>
         <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Условия использования</h1>
-        <p className="lead">Правила использования каталога RBMusic.</p>
+        <p className="lead">Правила использования каталога DEWORLD ROBLOX MUSIC.</p>
         <div style={{ marginTop: 40, display: "grid", gap: 32, fontSize: 15, lineHeight: 1.85, color: "var(--muted)" }}>
           <section>
             <h2 style={{ fontSize: 20, color: "var(--ink)", margin: "0 0 12px" }}>1. О сервисе</h2>
-            <p style={{ margin: 0 }}>RBMusic — каталог музыкальных ID для Roblox с функциями поиска, прослушивания превью (если доступно), копирования ID, аккаунта, лайков и избранного. Сервис не аффилирован с Roblox Corporation.</p>
+            <p style={{ margin: 0 }}>DEWORLD ROBLOX MUSIC — каталог музыкальных ID для Roblox с функциями поиска, прослушивания превью (если доступно), копирования ID, аккаунта, лайков и избранного. Сервис не аффилирован с Roblox Corporation.</p>
           </section>
           <section>
             <h2 style={{ fontSize: 20, color: "var(--ink)", margin: "0 0 12px" }}>2. Аккаунт</h2>

@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Запрос на удаление данных",
-  description: "Как запросить удаление аккаунта и персональных данных в RBMusic.",
+  description: "Как запросить удаление аккаунта и персональных данных в DEWORLD ROBLOX MUSIC.",
   alternates: { canonical: "/legal/data-request" },
 };
 
 export default function DataRequestPage() {
-  const subject = encodeURIComponent("Запрос на удаление данных RBMusic");
+  const subject = encodeURIComponent("Запрос на удаление данных DEWORLD ROBLOX MUSIC");
   const body = encodeURIComponent(
-    "Здравствуйте!\n\nПрошу удалить мой аккаунт и персональные данные в RBMusic.\n\nEmail аккаунта: \nПричина (необязательно): \n\nПодтверждаю, что обращение отправлено с email, привязанного к аккаунту.",
+    "Здравствуйте!\n\nПрошу удалить мой аккаунт и персональные данные в DEWORLD ROBLOX MUSIC.\n\nEmail аккаунта: \nПричина (необязательно): \n\nПодтверждаю, что обращение отправлено с email, привязанного к аккаунту.",
   );
   return (
     <div className="container-shell section-space">

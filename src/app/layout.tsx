@@ -25,19 +25,19 @@ const siteUrl = getPublicSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "RBMusic — каталог музыки Roblox по жанрам",
-    template: "%s — RBMusic",
+    default: "DEWORLD ROBLOX MUSIC — каталог музыки Roblox по жанрам",
+    template: "%s — DEWORLD ROBLOX MUSIC",
   },
   description:
-    "RBMusic — каталог музыки для Roblox. Слушайте превью, копируйте ID одним нажатием, фильтруйте по жанрам и сохраняйте треки в избранное.",
-  applicationName: "RBMusic",
+    "DEWORLD ROBLOX MUSIC — каталог музыки для Roblox. Слушайте превью, копируйте ID одним нажатием, фильтруйте по жанрам и сохраняйте треки в избранное.",
+  applicationName: "DEWORLD ROBLOX MUSIC",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "ru_RU",
     url: "/",
-    siteName: "RBMusic",
-    title: "RBMusic — каталог музыки Roblox по жанрам",
+    siteName: "DEWORLD ROBLOX MUSIC",
+    title: "DEWORLD ROBLOX MUSIC — каталог музыки Roblox по жанрам",
     description:
       "Слушайте превью, копируйте Roblox ID, фильтруйте по жанрам и собирайте избранное.",
   },

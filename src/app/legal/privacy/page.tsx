@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Политика конфиденциальности",
-  description: "Политика конфиденциальности RBMusic: какие данные обрабатываются и зачем.",
+  description: "Политика конфиденциальности DEWORLD ROBLOX MUSIC: какие данные обрабатываются и зачем.",
   alternates: { canonical: "/legal/privacy" },
 };
 
@@ -13,13 +13,13 @@ export default function PrivacyPage() {
       <div style={{ maxWidth: 820 }}>
         <span className="eyebrow">Документ</span>
         <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Политика конфиденциальности</h1>
-        <p className="lead">Здесь описано, какие данные обрабатывает RBMusic, для каких целей и как с нами связаться по вопросам данных.</p>
+        <p className="lead">Здесь описано, какие данные обрабатывает DEWORLD ROBLOX MUSIC, для каких целей и как с нами связаться по вопросам данных.</p>
 
         <div style={{ marginTop: 40, display: "grid", gap: 32, fontSize: 15, lineHeight: 1.85, color: "var(--muted)" }}>
           <section>
             <h2 style={{ fontSize: 20, color: "var(--ink)", margin: "0 0 12px" }}>1. Оператор</h2>
             <p style={{ margin: 0 }}>
-              Оператор сервиса RBMusic (rbmusic.de-world.net) — проект DEworld. Контакт для обращений по персональным данным:{" "}
+              Оператор сервиса DEWORLD ROBLOX MUSIC (rbmusic.de-world.net) — проект DEWORLD. Контакт для обращений по персональным данным:{" "}
               <a href="mailto:privacy@de-world.net" style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>privacy@de-world.net</a>.
               Перед публичным запуском владелец проекта публикует полные реквизиты оператора (ФИО/наименование, адрес, ОГРН/ИНН при наличии).
             </p>

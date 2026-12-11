@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Избранное",
-  description: "Ваши сохранённые треки Roblox в RBMusic.",
+  description: "Ваши сохранённые треки Roblox в DEWORLD ROBLOX MUSIC.",
   robots: { index: false, follow: true },
 };
 

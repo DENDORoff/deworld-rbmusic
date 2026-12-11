@@ -15,7 +15,7 @@ function readCookie(name: string): string {
 
 function Submit() {
   const { pending } = useFormStatus();
-  return <button type="submit" className="btn btn-primary" disabled={pending}>{pending ? "РЎРѕС…СЂР°РЅСЏРµРј..." : "РЎРѕС…СЂР°РЅРёС‚СЊ С‚СЂРµРє"}</button>;
+  return <button type="submit" className="btn btn-primary" disabled={pending}>{pending ? "Сохраняем..." : "Сохранить трек"}</button>;
 }
 
 const genreOptions = GENRES.filter((g) => g !== "all");
@@ -36,10 +36,10 @@ export function AdminTrackForm({ csrfToken }: { csrfToken: string }) {
         <div>
           <label className="field-label" htmlFor="robloxId">Roblox ID *</label>
           <input id="robloxId" name="robloxId" className="input" required inputMode="numeric" pattern="\d+" placeholder="1843529634" />
-          <p className="field-hint">РўРѕР»СЊРєРѕ С†РёС„СЂС‹.</p>
+          <p className="field-hint">Только цифры.</p>
         </div>
         <div>
-          <label className="field-label" htmlFor="genre">Р–Р°РЅСЂ *</label>
+          <label className="field-label" htmlFor="genre">Жанр *</label>
           <select id="genre" name="genre" className="select" defaultValue="electronic">
             {genreOptions.map((g) => <option key={g} value={g}>{g}</option>)}
           </select>
@@ -47,30 +47,30 @@ export function AdminTrackForm({ csrfToken }: { csrfToken: string }) {
       </div>
 
       <div>
-        <label className="field-label" htmlFor="title">РќР°Р·РІР°РЅРёРµ *</label>
-        <input id="title" name="title" className="input" required maxLength={120} placeholder="РќР°Р·РІР°РЅРёРµ С‚СЂРµРєР°" />
+        <label className="field-label" htmlFor="title">Название *</label>
+        <input id="title" name="title" className="input" required maxLength={120} placeholder="Название трека" />
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
         <div>
-          <label className="field-label" htmlFor="artist">РђРІС‚РѕСЂ / РёСЃС‚РѕС‡РЅРёРє</label>
-          <input id="artist" name="artist" className="input" maxLength={80} placeholder="РќР°РїСЂРёРјРµСЂ: Community pick" />
+          <label className="field-label" htmlFor="artist">Автор / источник</label>
+          <input id="artist" name="artist" className="input" maxLength={80} placeholder="Например: Community pick" />
         </div>
         <div>
-          <label className="field-label" htmlFor="durationSeconds">Р”Р»РёС‚РµР»СЊРЅРѕСЃС‚СЊ (СЃРµРє)</label>
+          <label className="field-label" htmlFor="durationSeconds">Длительность (сек)</label>
           <input id="durationSeconds" name="durationSeconds" className="input" inputMode="numeric" placeholder="142" />
         </div>
       </div>
 
       <div>
-        <label className="field-label" htmlFor="previewUrl">URL РїСЂРµРІСЊСЋ (https)</label>
+        <label className="field-label" htmlFor="previewUrl">URL превью (https)</label>
         <input id="previewUrl" name="previewUrl" className="input" placeholder="https://..." />
-        <p className="field-hint">РќРµРѕР±СЏР·Р°С‚РµР»СЊРЅРѕ. Р•СЃР»Рё СѓРєР°Р·Р°С‚СЊ, РЅР° СЃР°Р№С‚Рµ РїРѕСЏРІРёС‚СЃСЏ РєРЅРѕРїРєР° РїСЂРѕСЃР»СѓС€РёРІР°РЅРёСЏ.</p>
+        <p className="field-hint">Необязательно. Если указать, на сайте появится кнопка прослушивания.</p>
       </div>
 
       <div>
-        <label className="field-label" htmlFor="description">РћРїРёСЃР°РЅРёРµ</label>
-        <textarea id="description" name="description" className="input" maxLength={500} rows={4} placeholder="РљРѕСЂРѕС‚РєРѕРµ РѕРїРёСЃР°РЅРёРµ (РіРґРµ РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ, РЅР°СЃС‚СЂРѕРµРЅРёРµ)" style={{ minHeight: 110, paddingTop: 12, paddingBottom: 12 }} />
+        <label className="field-label" htmlFor="description">Описание</label>
+        <textarea id="description" name="description" className="input" maxLength={500} rows={4} placeholder="Короткое описание (где использовать, настроение)" style={{ minHeight: 110, paddingTop: 12, paddingBottom: 12 }} />
       </div>
 
       <div>

@@ -36,7 +36,7 @@ export default async function AdminPage() {
   return (
     <div className="container-shell section-space">
       <span className="eyebrow">Администрирование</span>
-      <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Админка RBMusic</h1>
+      <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Админка DEWORLD ROBLOX MUSIC</h1>
       <p className="lead" style={{ marginBottom: 32 }}>
         Управление каталогом, настройками сайта и техническими действиями.
       </p>

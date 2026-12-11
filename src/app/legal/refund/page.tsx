@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Политика возврата средств",
-  description: "Условия возврата средств для платных функций RBMusic.",
+  description: "Условия возврата средств для платных функций DEWORLD ROBLOX MUSIC.",
   alternates: { canonical: "/legal/refund" },
 };
 
@@ -12,9 +12,9 @@ export default function RefundPage() {
       <div style={{ maxWidth: 820 }}>
         <span className="eyebrow">Документ</span>
         <h1 className="h1" style={{ marginTop: 16, marginBottom: 16 }}>Политика возврата средств</h1>
-        <p className="lead">Платные функции RBMusic сейчас не активны. Эта страница фиксирует базовые правила на момент их запуска.</p>
+        <p className="lead">Платные функции DEWORLD ROBLOX MUSIC сейчас не активны. Эта страница фиксирует базовые правила на момент их запуска.</p>
         <div style={{ marginTop: 40, display: "grid", gap: 24, fontSize: 15, lineHeight: 1.85, color: "var(--muted)" }}>
-          <p style={{ margin: 0 }}>На текущий момент RBMusic не принимает оплату. Если платные тарифы будут запущены:</p>
+          <p style={{ margin: 0 }}>На текущий момент DEWORLD ROBLOX MUSIC не принимает оплату. Если платные тарифы будут запущены:</p>
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             <li>цена, период и состав тарифа будут показаны до оплаты;</li>
             <li>итоговая сумма пересчитывается и проверяется на сервере;</li>

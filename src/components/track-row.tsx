@@ -56,7 +56,7 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
   const onTogglePlay = async () => {
     setPlayError(null);
     if (!track.previewUrl) {
-      setPlayError("РЈ СЌС‚РѕРіРѕ С‚СЂРµРєР° РЅРµС‚ РїСЂРµРІСЊСЋ. РЎРєРѕРїРёСЂСѓР№С‚Рµ ID Рё РІСЃС‚Р°РІСЊС‚Рµ РµРіРѕ РІ Roblox.");
+      setPlayError("У этого трека нет превью. Скопируйте ID и вставьте его в Roblox.");
       return;
     }
     if (!audioRef.current) {
@@ -65,7 +65,7 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
       audioRef.current.addEventListener("ended", () => setPlaying(false));
       audioRef.current.addEventListener("error", () => {
         setPlaying(false);
-        setPlayError("РџСЂРµРІСЊСЋ РЅРµ Р·Р°РіСЂСѓР·РёР»РѕСЃСЊ. РџРѕРїСЂРѕР±СѓР№С‚Рµ РїРѕР·Р¶Рµ РёР»Рё РёСЃРїРѕР»СЊР·СѓР№С‚Рµ ID.");
+        setPlayError("Превью не загрузилось. Попробуйте позже или используйте ID.");
       });
     }
     const audio = audioRef.current;
@@ -85,7 +85,7 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
       setPlaying(true);
     } catch {
       setPlaying(false);
-      setPlayError("Р‘СЂР°СѓР·РµСЂ РЅРµ СЃРјРѕРі РІРѕСЃРїСЂРѕРёР·РІРµСЃС‚Рё РїСЂРµРІСЊСЋ.");
+      setPlayError("Браузер не смог воспроизвести превью.");
     }
   };
 
@@ -121,7 +121,7 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
           <span className="pill">{track.genre}</span>
         </div>
         <div style={{ marginTop: 8, display: "flex", gap: 16, flexWrap: "wrap", color: "var(--muted)", fontSize: 14 }}>
-          <span>{track.artist || "РђРІС‚РѕСЂ РЅРµ СѓРєР°Р·Р°РЅ"}</span>
+          <span>{track.artist || "Автор не указан"}</span>
           <span style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace", fontSize: 13 }}>ID: {track.robloxId}</span>
           <span>{formatDuration(track.durationSeconds)}</span>
         </div>
@@ -134,11 +134,11 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-        <button type="button" className="btn btn-secondary" onClick={onTogglePlay} aria-pressed={playing} aria-label={playing ? `РџР°СѓР·Р°: ${track.title}` : `РЎР»СѓС€Р°С‚СЊ РїСЂРµРІСЊСЋ: ${track.title}`}>
-          {playing ? "РџР°СѓР·Р°" : "РЎР»СѓС€Р°С‚СЊ"}
+        <button type="button" className="btn btn-secondary" onClick={onTogglePlay} aria-pressed={playing} aria-label={playing ? `Пауза: ${track.title}` : `Слушать превью: ${track.title}`}>
+          {playing ? "Пауза" : "Слушать"}
         </button>
-        <button type="button" className="btn btn-primary" onClick={onCopy} aria-label={`РЎРєРѕРїРёСЂРѕРІР°С‚СЊ Roblox ID РґР»СЏ ${track.title}`}>
-          {copied ? "ID СЃРєРѕРїРёСЂРѕРІР°РЅ" : "РљРѕРїРёСЂРѕРІР°С‚СЊ ID"}
+        <button type="button" className="btn btn-primary" onClick={onCopy} aria-label={`Скопировать Roblox ID для ${track.title}`}>
+          {copied ? "ID скопирован" : "Копировать ID"}
         </button>
       </div>
 
@@ -152,17 +152,17 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
               type="submit"
               className="btn btn-ghost"
               disabled={!csrf || pending}
-              aria-label={track.likedByMe ? "РЈР±СЂР°С‚СЊ Р»Р°Р№Рє" : "РџРѕСЃС‚Р°РІРёС‚СЊ Р»Р°Р№Рє"}
-              title={track.likedByMe ? "РЈР±СЂР°С‚СЊ Р»Р°Р№Рє" : "РџРѕСЃС‚Р°РІРёС‚СЊ Р»Р°Р№Рє"}
+              aria-label={track.likedByMe ? "Убрать лайк" : "Поставить лайк"}
+              title={track.likedByMe ? "Убрать лайк" : "Поставить лайк"}
               style={{ minHeight: 40, color: track.likedByMe ? "var(--accent)" : "var(--muted)" }}
             >
-              <span aria-hidden="true">в™Ґ</span>
+              <span aria-hidden="true">♥</span>
               <span>{track.likesCount}</span>
             </button>
           </form>
         ) : (
           <Link href={`/login?next=${encodeURIComponent(backPath)}`} className="btn btn-ghost" style={{ minHeight: 40 }}>
-            <span aria-hidden="true">в™Ґ</span>
+            <span aria-hidden="true">♥</span>
             <span>{track.likesCount}</span>
           </Link>
         )}
@@ -176,18 +176,18 @@ export function TrackRow({ track, csrfToken, isLoggedIn, backPath }: Props) {
               type="submit"
               className="btn btn-ghost"
               disabled={!csrf || pending}
-              aria-label={track.favoritedByMe ? "РЈР±СЂР°С‚СЊ РёР· РёР·Р±СЂР°РЅРЅРѕРіРѕ" : "Р’ РёР·Р±СЂР°РЅРЅРѕРµ"}
-              title={track.favoritedByMe ? "РЈР±СЂР°С‚СЊ РёР· РёР·Р±СЂР°РЅРЅРѕРіРѕ" : "РЎРѕС…СЂР°РЅРёС‚СЊ РІ РёР·Р±СЂР°РЅРЅРѕРµ"}
+              aria-label={track.favoritedByMe ? "Убрать из избранного" : "В избранное"}
+              title={track.favoritedByMe ? "Убрать из избранного" : "Сохранить в избранное"}
               style={{ minHeight: 40, color: track.favoritedByMe ? "var(--accent)" : "var(--muted)" }}
             >
               <span aria-hidden="true">{track.favoritedByMe ? "в…" : "в†"}</span>
-              <span>{track.favoritedByMe ? "РЎРѕС…СЂР°РЅРµРЅРѕ" : "РЎРѕС…СЂР°РЅРёС‚СЊ"}</span>
+              <span>{track.favoritedByMe ? "Сохранено" : "Сохранить"}</span>
             </button>
           </form>
         ) : (
           <Link href={`/login?next=${encodeURIComponent(backPath)}`} className="btn btn-ghost" style={{ minHeight: 40 }}>
             <span aria-hidden="true">в†</span>
-            <span>РЎРѕС…СЂР°РЅРёС‚СЊ</span>
+            <span>Сохранить</span>
           </Link>
         )}
       </div>
