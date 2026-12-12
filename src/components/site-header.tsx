@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { SessionUser } from "@/lib/auth";
 import { logoutAction } from "@/app/actions/auth";
 
@@ -13,9 +14,12 @@ export function SiteHeader({
     <header style={{ borderBottom: "1px solid var(--line)", background: "rgba(18,22,20,0.92)", backdropFilter: "blur(8px)", position: "sticky", top: 0, zIndex: 40 }}>
       <div className="container-shell" style={{ minHeight: 72, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, paddingTop: 12, paddingBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
-          <Link href="/" className="link-focus" aria-label="DEWORLD ROBLOX MUSIC — на главную" style={{ display: "inline-flex", alignItems: "baseline", gap: 10 }}>
-            <span style={{ fontSize: 20, fontWeight: 650, letterSpacing: "-0.02em", color: "var(--ink)" }}>DEWORLD</span>
-            <span style={{ fontSize: 12, color: "var(--muted)", letterSpacing: "0.02em" }}>ROBLOX MUSIC</span>
+          <Link href="/" className="link-focus" aria-label="DEWORLD ROBLOX MUSIC — на главную" style={{ display: "inline-flex", alignItems: "center", gap: 12 }}>
+            <Image src="/icon-512.png" alt="" width={38} height={38} priority style={{ borderRadius: 10, border: "1px solid var(--line)" }} />
+            <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.1 }}>
+              <span style={{ fontSize: 18, fontWeight: 700, letterSpacing: "0.04em", color: "var(--ink)" }}>DEWORLD</span>
+              <span style={{ fontSize: 11, fontWeight: 500, color: "var(--muted)", letterSpacing: "0.16em", textTransform: "uppercase", marginTop: 4 }}>ROBLOX MUSIC</span>
+            </span>
           </Link>
           <nav aria-label="Основная навигация" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
             <Link className="link-focus" href="/catalog" style={{ fontSize: 14, color: "var(--muted)" }}>Каталог</Link>

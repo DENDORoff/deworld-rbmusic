@@ -13,10 +13,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const track = await getTrackById(id, null);
   if (!track) return { title: "Трек не найден" };
+  const title = `${track.title} — Roblox ID ${track.robloxId}`;
+  const description = `Трек ${track.title} (${track.genre}) для Roblox. Скопируйте ID ${track.robloxId} и используйте его в своём опыте.`;
+  const url = `/track/${track.id}`;
   return {
-    title: `${track.title} — Roblox ID ${track.robloxId}`,
-    description: `Трек ${track.title} для Roblox. Скопируйте ID ${track.robloxId} и используйте его в своём опыте.`,
-    alternates: { canonical: `/track/${track.id}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "music.song",
+      url,
+      title,
+      description,
+      siteName: "DEWORLD ROBLOX MUSIC",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
   };
 }
 

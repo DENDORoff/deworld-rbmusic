@@ -26,6 +26,35 @@ html {
   color-scheme: dark;
 }
 
+/* Custom scrollbar (thumb only, no track background) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #5a6661 transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: #5a6661;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #7fc8a3;
+}
+*::-webkit-scrollbar-thumb:active {
+  background-color: #97d9b6;
+}
+
 body {
   margin: 0;
   background: var(--bg);

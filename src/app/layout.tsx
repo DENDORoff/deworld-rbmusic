@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CookieBanner } from "@/components/cookie-banner";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { getCurrentUser, getCsrfTokenForCurrentSession } from "@/lib/auth";
 import { getPublicSiteUrl } from "@/lib/env";
 
@@ -21,33 +22,62 @@ const geistMono = localFont({
 });
 
 const siteUrl = getPublicSiteUrl();
+const siteName = "DEWORLD ROBLOX MUSIC";
+const description =
+  "Каталог музыки для Roblox: слушайте превью, копируйте ID одним нажатием, фильтруйте по жанрам и сохраняйте треки в избранное.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "DEWORLD ROBLOX MUSIC — каталог музыки Roblox по жанрам",
-    template: "%s — DEWORLD ROBLOX MUSIC",
+    default: `${siteName} — каталог музыки Roblox по жанрам`,
+    template: `%s — ${siteName}`,
   },
-  description:
-    "DEWORLD ROBLOX MUSIC — каталог музыки для Roblox. Слушайте превью, копируйте ID одним нажатием, фильтруйте по жанрам и сохраняйте треки в избранное.",
-  applicationName: "DEWORLD ROBLOX MUSIC",
+  description,
+  applicationName: siteName,
   alternates: { canonical: "/" },
+  keywords: [
+    "Roblox music",
+    "Roblox ID",
+    "музыка Roblox",
+    "ID музыки Roblox",
+    "каталог музыки Roblox",
+    "Roblox audio",
+    "DEWORLD",
+  ],
   openGraph: {
     type: "website",
     locale: "ru_RU",
     url: "/",
-    siteName: "DEWORLD ROBLOX MUSIC",
-    title: "DEWORLD ROBLOX MUSIC — каталог музыки Roblox по жанрам",
+    siteName,
+    title: `${siteName} — каталог музыки Roblox по жанрам`,
+    description:
+      "Слушайте превью, копируйте Roblox ID, фильтруйте по жанрам и собирайте избранное.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteName} — каталог музыки Roblox по жанрам`,
     description:
       "Слушайте превью, копируйте Roblox ID, фильтруйте по жанрам и собирайте избранное.",
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
-  other: {
-    "theme-color": "#121614",
-  },
+  category: "music",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#121614",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default async function RootLayout({
@@ -68,6 +98,7 @@ export default async function RootLayout({
         <main id="main">{children}</main>
         <SiteFooter />
         <CookieBanner />
+        <SmoothScroll />
       </body>
     </html>
   );

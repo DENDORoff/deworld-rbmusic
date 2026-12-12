@@ -7,6 +7,18 @@ export const metadata: Metadata = {
   title: "Каталог",
   description: "Каталог музыки Roblox: поиск по жанрам, названиям и ID, прослушивание превью и копирование ID.",
   alternates: { canonical: "/catalog" },
+  openGraph: {
+    title: "Каталог — DEWORLD ROBLOX MUSIC",
+    description: "Каталог музыки Roblox: поиск по жанрам, названиям и ID, прослушивание превью и копирование ID.",
+    url: "/catalog",
+    siteName: "DEWORLD ROBLOX MUSIC",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Каталог — DEWORLD ROBLOX MUSIC",
+    description: "Каталог музыки Roblox: поиск по жанрам, названиям и ID, прослушивание превью и копирование ID.",
+  },
 };
 
 export default async function CatalogPage({
