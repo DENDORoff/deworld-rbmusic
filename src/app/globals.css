@@ -55,6 +55,49 @@ html {
   background-color: #97d9b6;
 }
 
+/* Root scrollbar is replaced by the custom thumb once JS is up */
+html.has-custom-scrollbar {
+  scrollbar-width: none;
+}
+html.has-custom-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.cscroll {
+  position: fixed;
+  top: 0;
+  right: 3px;
+  bottom: 0;
+  width: 12px;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cscroll-thumb {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 6px;
+  border-radius: 999px;
+  background: #4c5852;
+  transform-origin: center;
+  pointer-events: auto;
+  cursor: grab;
+  transition: background-color 0.18s ease;
+  will-change: transform, height;
+}
+.cscroll-thumb:hover,
+.cscroll-thumb:active {
+  background: #7fc8a3;
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cscroll {
+    display: none;
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg);

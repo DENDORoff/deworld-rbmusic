@@ -1,94 +1,176 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
+/**
+ * Inertial scrolling + custom scrollbar thumb (no track background).
+ *
+ * The inertia is velocity-based (like the reference site): the wheel adds to a
+ * velocity accumulator, every frame we scroll by it and apply friction. This
+ * avoids fighting the browser's own scroll position, which is what made the
+ * previous target/lerp version feel floaty and jerky.
+ */
 export function SmoothScroll() {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const thumbRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    const wrap = wrapRef.current;
+    const thumb = thumbRef.current;
+    if (!wrap || !thumb) return;
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduce.matches) return;
+    const fine = window.matchMedia("(pointer: fine)");
+    const root = document.documentElement;
 
-    // Skip on touch-primary devices (they already have natural inertia)
-    const isTouch = window.matchMedia("(pointer: coarse)").matches;
-    if (isTouch) return;
-
-    let current = window.scrollY;
-    let target = window.scrollY;
     let raf = 0;
-    let running = false;
+    let vel = 0;
+    let looping = false;
+    let dragging = false;
+    let grabOffset = 0;
+    let stretch = 1;
 
-    const maxScroll = () =>
-      Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const maxScroll = () => Math.max(0, root.scrollHeight - window.innerHeight);
 
-    const clamp = (v: number) => Math.max(0, Math.min(maxScroll(), v));
+    const updateThumb = () => {
+      const max = maxScroll();
+      if (max <= 0 || !fine.matches) {
+        wrap.style.opacity = "0";
+        wrap.style.pointerEvents = "none";
+        return;
+      }
+      wrap.style.opacity = "1";
+      wrap.style.pointerEvents = "none";
+      const view = window.innerHeight;
+      const total = root.scrollHeight;
+      const thumbH = Math.max(28, (view / total) * view);
+      const top = (window.scrollY / max) * (view - thumbH);
+      thumb.style.height = `${thumbH.toFixed(1)}px`;
+      thumb.style.transform = `translate3d(0, ${top.toFixed(1)}px, 0) scaleY(${stretch.toFixed(3)})`;
+    };
 
-    const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey) return; // allow browser zoom
-      if (e.defaultPrevented) return;
-      // ignore if inside a scrollable element that can consume the delta
-      let el = e.target as HTMLElement | null;
-      while (el && el !== document.body && el !== document.documentElement) {
+    const tick = () => {
+      if (Math.abs(vel) > 0.05) {
+        const max = maxScroll();
+        const next = Math.max(0, Math.min(max, window.scrollY + vel));
+        window.scrollTo(0, next);
+        vel *= 0.93;
+        if (next <= 0 || next >= max - 1) vel = 0;
+      } else {
+        vel = 0;
+      }
+      // thumb stretch follows current velocity
+      const targetStretch = 1 + Math.min(0.8, Math.abs(vel) * 0.02);
+      stretch += (targetStretch - stretch) * 0.25;
+      updateThumb();
+      if (Math.abs(vel) > 0.05 || Math.abs(stretch - 1) > 0.01 || dragging) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        stretch = 1;
+        updateThumb();
+        looping = false;
+      }
+    };
+
+    const startLoop = () => {
+      if (looping) return;
+      looping = true;
+      raf = requestAnimationFrame(tick);
+    };
+
+    const canConsumeInside = (el: HTMLElement | null, deltaY: number) => {
+      while (el && el !== document.body && el !== root) {
         const style = window.getComputedStyle(el);
         const oy = style.overflowY;
         const scrollable = (oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight + 1;
         if (scrollable) {
-          const canDown = e.deltaY > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1;
-          const canUp = e.deltaY < 0 && el.scrollTop > 0;
-          if (canDown || canUp) return; // let inner scroll handle it
+          const canDown = deltaY > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1;
+          const canUp = deltaY < 0 && el.scrollTop > 0;
+          if (canDown || canUp) return true;
         }
         el = el.parentElement;
       }
+      return false;
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || reduce.matches || !fine.matches) return;
+      if (e.defaultPrevented) return;
+      const target = e.target as HTMLElement | null;
+      if (target && target.closest("[data-native-scroll]")) return;
+      if (canConsumeInside(target, e.deltaY)) return;
 
       e.preventDefault();
-      const delta = normalizeDelta(e);
-      target = clamp(target + delta);
-      if (!running) {
-        running = true;
-        current = window.scrollY;
-        raf = requestAnimationFrame(tick);
+      const d =
+        e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      vel = Math.max(-55, Math.min(55, vel + d * 0.16));
+      startLoop();
+    };
+
+    const onScroll = () => updateThumb();
+
+    // Drag the custom thumb.
+    const onThumbDown = (e: PointerEvent) => {
+      if (!fine.matches) return;
+      e.preventDefault();
+      const rect = thumb.getBoundingClientRect();
+      grabOffset = e.clientY - rect.top;
+      dragging = true;
+      vel = 0;
+      thumb.style.cursor = "grabbing";
+      try {
+        thumb.setPointerCapture(e.pointerId);
+      } catch {
+        /* ignore */
       }
+      startLoop();
     };
 
-    const normalizeDelta = (e: WheelEvent) => {
-      let d = e.deltaY;
-      if (e.deltaMode === 1) d *= 16; // lines
-      if (e.deltaMode === 2) d *= window.innerHeight; // pages
-      // cap extreme jumps
-      return Math.max(-1200, Math.min(1200, d));
+    const onPointerMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      const max = maxScroll();
+      const view = window.innerHeight;
+      const thumbH = thumb.offsetHeight;
+      const top = e.clientY - grabOffset;
+      const pct = top / Math.max(1, view - thumbH);
+      window.scrollTo(0, Math.max(0, Math.min(1, pct)) * max);
+      updateThumb();
     };
 
-    const tick = () => {
-      current += (target - current) * 0.12;
-      if (Math.abs(target - current) < 0.5) {
-        current = target;
-        window.scrollTo(0, current);
-        running = false;
-        return;
-      }
-      window.scrollTo(0, current);
-      raf = requestAnimationFrame(tick);
+    const endDrag = () => {
+      dragging = false;
+      thumb.style.cursor = "";
+      updateThumb();
     };
 
-    const sync = () => {
-      if (!running) {
-        current = window.scrollY;
-        target = window.scrollY;
-      }
-    };
+    const onResize = () => updateThumb();
 
+    if (fine.matches) root.classList.add("has-custom-scrollbar");
     window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", () => {
-      target = clamp(target);
-      current = clamp(current);
-    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    thumb.addEventListener("pointerdown", onThumbDown);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    updateThumb();
 
     return () => {
+      root.classList.remove("has-custom-scrollbar");
       window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("scroll", sync);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      thumb.removeEventListener("pointerdown", onThumbDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
       cancelAnimationFrame(raf);
     };
   }, []);
 
-  return null;
+  return (
+    <div ref={wrapRef} className="cscroll" aria-hidden="true">
+      <div ref={thumbRef} className="cscroll-thumb" />
+    </div>
+  );
 }

@@ -78,6 +78,68 @@ export async function toggleFavoriteAction(formData: FormData): Promise<void> {
   revalidatePath(`/track/${trackId}`);
 }
 
+export type RobloxLookupState = {
+  ok: boolean;
+  message: string;
+  data?: {
+    name: string;
+    creator: string;
+    description: string;
+    durationSeconds: number | null;
+    assetTypeId: number;
+  };
+};
+
+/**
+ * Pulls public asset metadata from Roblox by numeric asset ID.
+ * Uses only public endpoints; the audio catalog search itself is not public.
+ */
+export async function lookupRobloxAssetAction(robloxId: string): Promise<RobloxLookupState> {
+  await requireAdmin();
+  const id = String(robloxId || "").trim();
+  if (!/^\d{1,32}$/.test(id)) {
+    return { ok: false, message: "Введите числовой Roblox ID." };
+  }
+  try {
+    const res = await fetch(`https://economy.roblox.com/v2/assets/${id}/details`, {
+      headers: { accept: "application/json", "user-agent": "DEWORLD-ROBLOX-MUSIC/1.0" },
+      signal: AbortSignal.timeout(8000),
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      return { ok: false, message: `Roblox ответил статусом ${res.status}. Проверьте ID.` };
+    }
+    const json = (await res.json()) as {
+      Name?: string;
+      Description?: string;
+      AssetTypeId?: number;
+      Creator?: { Name?: string };
+    };
+    const name = String(json.Name || "").trim();
+    if (!name) return { ok: false, message: "Roblox не вернул название для этого ID." };
+    const description = String(json.Description || "").trim();
+    const m = description.match(/Duration:\s*(\d+)\s*seconds/i);
+    const durationSeconds = m ? Number(m[1]) : null;
+    const assetTypeId = Number(json.AssetTypeId || 0);
+    return {
+      ok: true,
+      message:
+        assetTypeId === 3
+          ? "Данные загружены из Roblox."
+          : `Данные загружены, но тип ассета ${assetTypeId} не Audio (3). Проверьте ID.`,
+      data: {
+        name,
+        creator: String(json.Creator?.Name || "").trim(),
+        description,
+        durationSeconds,
+        assetTypeId,
+      },
+    };
+  } catch {
+    return { ok: false, message: "Не удалось получить данные из Roblox. Попробуйте позже." };
+  }
+}
+
 const createTrackSchema = z.object({
   robloxId: z.string().trim().min(3).max(32).regex(/^\d+$/, "Roblox ID должен содержать только цифры."),
   title: z.string().trim().min(2).max(120),
