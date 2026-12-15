@@ -22,10 +22,12 @@ export default async function AccountPage({
   const sp = await searchParams;
   const welcome = sp.welcome === "1";
 
-  const stats = await dbOne<{ likes: string; favorites: string }>(
+  const stats = await dbOne<{ likes: string; favorites: string; plan: string; submissions: string }>(
     `SELECT
       (SELECT COUNT(*)::text FROM track_likes WHERE user_id = $1) AS likes,
-      (SELECT COUNT(*)::text FROM track_favorites WHERE user_id = $1) AS favorites`,
+      (SELECT COUNT(*)::text FROM track_favorites WHERE user_id = $1) AS favorites,
+      (SELECT plan FROM users WHERE id = $1) AS plan,
+      (SELECT COUNT(*)::text FROM track_submissions WHERE user_id = $1) AS submissions`,
     [user.id],
   ).catch(() => null);
 
@@ -61,10 +63,19 @@ export default async function AccountPage({
             <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 8 }}>Лайков</div>
             <div style={{ fontSize: 16 }}>{stats?.likes ?? "—"}</div>
           </div>
+          <div>
+            <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 8 }}>План</div>
+            <div style={{ fontSize: 16 }}>{stats?.plan === "pro" ? "Pro" : "Бесплатный"}</div>
+          </div>
+          <div>
+            <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 8 }}>Отправлено ID</div>
+            <div style={{ fontSize: 16 }}>{stats?.submissions ?? "—"}</div>
+          </div>
         </div>
 
         <div style={{ marginTop: 32, display: "flex", gap: 12, flexWrap: "wrap" }}>
           <Link href="/favorites" className="btn btn-primary">Открыть избранное</Link>
+          <Link href="/submit" className="btn btn-secondary">Загрузить Roblox ID</Link>
           <Link href="/catalog" className="btn btn-secondary">Перейти в каталог</Link>
         </div>
 

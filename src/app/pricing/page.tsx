@@ -43,8 +43,9 @@ export default function PricingPage() {
             Расширенные возможности будут запускаться только после публичного объявления цены и условий.
           </p>
           <ul style={{ margin: 0, paddingLeft: 18, color: "var(--ink)", lineHeight: 1.9, fontSize: 14 }}>
+            <li>Массовая загрузка Roblox ID из текстового файла</li>
+            <li>Повышенные суточные лимиты отправок</li>
             <li>Расширенные подборки и коллекции</li>
-            <li>Дополнительные лимиты и бонусы</li>
             <li>Приоритетные функции по запросам</li>
           </ul>
           <p style={{ marginTop: 16, marginBottom: 0, fontSize: 13, color: "var(--muted)", lineHeight: 1.75 }}>

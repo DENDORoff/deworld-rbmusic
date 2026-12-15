@@ -24,6 +24,7 @@ export function SiteHeader({
           <nav aria-label="Основная навигация" style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
             <Link className="link-focus" href="/catalog" style={{ fontSize: 14, color: "var(--muted)" }}>Каталог</Link>
             <Link className="link-focus" href="/favorites" style={{ fontSize: 14, color: "var(--muted)" }}>Избранное</Link>
+            <Link className="link-focus" href="/submit" style={{ fontSize: 14, color: "var(--muted)" }}>Загрузить ID</Link>
             <Link className="link-focus" href="/pricing" style={{ fontSize: 14, color: "var(--muted)" }}>Тарифы</Link>
             {user?.role === "admin" && (
               <Link className="link-focus" href="/admin" style={{ fontSize: 14, color: "var(--muted)" }}>Админка</Link>

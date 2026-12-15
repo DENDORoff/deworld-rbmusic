@@ -108,3 +108,35 @@ INSERT INTO site_settings (key, value) VALUES
   ('support_email', 'support@de-world.net'),
   ('legal_email', 'privacy@de-world.net')
 ON CONFLICT (key) DO NOTHING;
+
+-- Subscriptions/plans and user-submitted track IDs
+ALTER TABLE users ADD COLUMN IF NOT EXISTS plan TEXT NOT NULL DEFAULT 'free';
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'users_plan_check') THEN
+    ALTER TABLE users ADD CONSTRAINT users_plan_check CHECK (plan IN ('free', 'pro'));
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS track_submissions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  roblox_id TEXT NOT NULL,
+  title TEXT NOT NULL DEFAULT '',
+  creator TEXT NOT NULL DEFAULT '',
+  genre TEXT NOT NULL DEFAULT 'other',
+  duration_seconds INTEGER,
+  note TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+  review_note TEXT NOT NULL DEFAULT '',
+  track_id UUID REFERENCES tracks(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS track_submissions_user_created_idx ON track_submissions(user_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS track_submissions_status_created_idx ON track_submissions(status, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS track_submissions_user_roblox_uidx ON track_submissions(user_id, roblox_id);
+
+DROP TRIGGER IF EXISTS track_submissions_set_updated_at ON track_submissions;
+CREATE TRIGGER track_submissions_set_updated_at BEFORE UPDATE ON track_submissions
+FOR EACH ROW EXECUTE FUNCTION set_updated_at();

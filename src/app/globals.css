@@ -22,7 +22,9 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Must stay auto: the inertia loop scrolls every frame, and CSS smooth
+     scrolling would animate each of those calls (feels laggy/jerky). */
+  scroll-behavior: auto;
   color-scheme: dark;
 }
 

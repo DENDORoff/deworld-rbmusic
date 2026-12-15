@@ -145,7 +145,26 @@ export function SmoothScroll() {
 
     const onResize = () => updateThumb();
 
+    // Smooth same-page anchors (CSS scroll-behavior stays auto for the inertia loop).
+    const onAnchorClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!a) return;
+      const hash = a.getAttribute("href");
+      if (!hash || hash === "#") return;
+      let el: HTMLElement | null = null;
+      try {
+        el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      } catch {
+        el = null;
+      }
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+      if (history.replaceState) history.replaceState(null, "", hash);
+    };
+
     if (fine.matches) root.classList.add("has-custom-scrollbar");
+    document.addEventListener("click", onAnchorClick);
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
@@ -157,6 +176,7 @@ export function SmoothScroll() {
 
     return () => {
       root.classList.remove("has-custom-scrollbar");
+      document.removeEventListener("click", onAnchorClick);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);

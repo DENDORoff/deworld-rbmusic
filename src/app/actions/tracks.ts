@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { dbQuery } from "@/lib/db";
 import { assertCsrf, getCurrentUser, requireAdmin } from "@/lib/auth";
+import { lookupRobloxAsset } from "@/lib/roblox";
 
 const toggleSchema = z.object({
   trackId: z.string().uuid(),
@@ -96,48 +97,21 @@ export type RobloxLookupState = {
  */
 export async function lookupRobloxAssetAction(robloxId: string): Promise<RobloxLookupState> {
   await requireAdmin();
-  const id = String(robloxId || "").trim();
-  if (!/^\d{1,32}$/.test(id)) {
-    return { ok: false, message: "Введите числовой Roblox ID." };
-  }
-  try {
-    const res = await fetch(`https://economy.roblox.com/v2/assets/${id}/details`, {
-      headers: { accept: "application/json", "user-agent": "DEWORLD-ROBLOX-MUSIC/1.0" },
-      signal: AbortSignal.timeout(8000),
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      return { ok: false, message: `Roblox ответил статусом ${res.status}. Проверьте ID.` };
-    }
-    const json = (await res.json()) as {
-      Name?: string;
-      Description?: string;
-      AssetTypeId?: number;
-      Creator?: { Name?: string };
-    };
-    const name = String(json.Name || "").trim();
-    if (!name) return { ok: false, message: "Roblox не вернул название для этого ID." };
-    const description = String(json.Description || "").trim();
-    const m = description.match(/Duration:\s*(\d+)\s*seconds/i);
-    const durationSeconds = m ? Number(m[1]) : null;
-    const assetTypeId = Number(json.AssetTypeId || 0);
-    return {
-      ok: true,
-      message:
-        assetTypeId === 3
-          ? "Данные загружены из Roblox."
-          : `Данные загружены, но тип ассета ${assetTypeId} не Audio (3). Проверьте ID.`,
-      data: {
-        name,
-        creator: String(json.Creator?.Name || "").trim(),
-        description,
-        durationSeconds,
-        assetTypeId,
-      },
-    };
-  } catch {
-    return { ok: false, message: "Не удалось получить данные из Roblox. Попробуйте позже." };
-  }
+  const res = await lookupRobloxAsset(robloxId);
+  if (!res.ok) return { ok: false, message: res.message };
+  return {
+    ok: true,
+    message: res.isAudio
+      ? "Данные загружены из Roblox."
+      : `Данные загружены, но тип ассета ${res.asset.assetTypeId} не Audio (3). Проверьте ID.`,
+    data: {
+      name: res.asset.name,
+      creator: res.asset.creator,
+      description: res.asset.description,
+      durationSeconds: res.asset.durationSeconds,
+      assetTypeId: res.asset.assetTypeId,
+    },
+  };
 }
 
 const createTrackSchema = z.object({

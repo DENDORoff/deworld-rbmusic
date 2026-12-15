@@ -3,6 +3,7 @@ import Link from "next/link";
 const productLinks = [
   { href: "/catalog", label: "Каталог" },
   { href: "/favorites", label: "Избранное" },
+  { href: "/submit", label: "Загрузить Roblox ID" },
   { href: "/pricing", label: "Тарифы и планы" },
   { href: "/account", label: "Аккаунт" },
 ];
